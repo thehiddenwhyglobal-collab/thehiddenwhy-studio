@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reviewer information — The Hidden Why Global Studio</title><style>body{margin:0;background:#0b0b0f;color:#e8e6e1;font:17px/1.65 Georgia,'Times New Roman',serif}
+header{border-bottom:2px solid #b8923a;padding:28px 6vw;background:#000}
+header h1{margin:0;font:700 26px/1.2 Georgia,serif;color:#d4a94b;letter-spacing:.5px}
+header p{margin:4px 0 0;color:#b9b5aa;font-style:italic}
+nav{padding:12px 6vw;background:#14141a;font:15px sans-serif}nav a{color:#d4a94b;margin-right:22px;text-decoration:none}
+main{max-width:860px;margin:0 auto;padding:32px 6vw 60px}h2{color:#d4a94b;margin-top:34px;font-size:22px}
+a{color:#e0b85a}table{border-collapse:collapse;width:100%;font:15px sans-serif}td,th{border:1px solid #3a3a44;padding:8px 10px;text-align:left;vertical-align:top}th{background:#1a1a22}
+footer{border-top:1px solid #2a2a33;padding:20px 6vw;color:#8d8a82;font:14px sans-serif}code{background:#1a1a22;padding:1px 5px}</style></head><body><header><h1>The Hidden Why Global Studio</h1><p>Everything has a reason. Discover the hidden why.</p></header><nav><a href="index.html">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="review.html">Information for reviewers</a></nav><main><h1>Information for YouTube API Services reviewers</h1>
+<p>Studio is a private desktop application, so there is no public demo or test account. This page documents it; a complete screencast is linked below.</p>
+<h2>Summary</h2><table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Client name</td><td>The Hidden Why Global Studio</td></tr>
+<tr><td>Operator</td><td>Isabella Correa (individual developer), Cali, Colombia</td></tr>
+<tr><td>Channel</td><td>UCFdcUpdSYkQFZy7peTFHSAQ (@TheHiddenWhyGlobal0)</td></tr>
+<tr><td>Deployment</td><td>Local application on the owner's computer; service bound to 127.0.0.1 and not reachable from the internet</td></tr>
+<tr><td>Users</td><td>One (the owner)</td></tr>
+<tr><td>OAuth scopes</td><td>youtube.upload, youtube.readonly, youtube.force-ssl, yt-analytics.readonly, yt-analytics-monetary.readonly</td></tr>
+<tr><td>APIs / endpoints</td><td>Data API v3: channels.list, playlistItems.list, videos.list, search.list, videos.insert (private), thumbnails.set, captions.insert, videos.update (own videos: status, translations), commentThreads.list (own channel, read-only), videos.list?chart=mostPopular (US); Analytics API: reports.query (own channel)</td></tr>
+<tr><td>Quota</td><td>Default 10,000 units/day; Studio caps itself at 2,500/day for research and reserves 1,200 for uploads. No extension is requested.</td></tr>
+<tr><td>Publishing</td><td>Uploads are private by default. Studio only publishes or schedules a video as public when the owner has switched on an explicit authorization setting (off by default); no comments are posted.</td></tr></table>
+<h2>Architecture</h2>
+<pre style="background:#14141a;padding:14px;overflow:auto;font-size:14px">Owner's computer
+ ├─ Desktop window ─► UI (HTML/JS)
+ ├─ Local service 127.0.0.1:8765 ─► SQLite database (local)
+ │    ├─ Background worker + quota meter
+ │    └─ YouTube module ─► Google OAuth 2.0 ─► YouTube Data / Analytics APIs
+ └─ Protected local credentials folder (never uploaded or logged)</pre>
+<h2>Data retention</h2><p>Public metadata of reference channels is deleted after 30 days; snapshots are kept 30 days (up to 36 months only if Google confirms the derived-metrics amendment). Own-channel data stays local. See the <a href="privacy.html">Privacy Policy</a>.</p>
+<h2>Derived metrics</h2><p>Internal calculations (for example views per subscriber) are disabled in the software until Google's confirmation, are labelled as internal calculations, and are never shown to third parties.</p>
+<h2>Screencast</h2><p>The complete screencast is provided with the audit request form.</p>
+<h2>Contact</h2><p><a href="mailto:thehiddenwhyglobal@gmail.com">thehiddenwhyglobal@gmail.com</a></p></main><footer>&copy; 2026 Isabella Correa · Contact: <a href="mailto:thehiddenwhyglobal@gmail.com">thehiddenwhyglobal@gmail.com</a> · This site contains documentation only; it has no login, no user data and no YouTube data.</footer></body></html>
